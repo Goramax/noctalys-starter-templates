@@ -15,8 +15,16 @@
       "replacement": "{/if}"
     },
     {
-      "pattern": "\\{\\{render_component\\(([\\s\\S]*?)\\)\\}\\}",
+      "pattern": "\\{\\{render_component\\(([\\s\\S]*?)\\)\\}\\};?",
       "replacement": "{render_component($1)}"
+    },
+    {
+      "pattern": "\\{\\{fn:csrf_input\\(\\)\\}\\}",
+      "replacement": "{csrf_input()|noescape}"
+    },
+    {
+      "pattern": "\\{value\\((.*?)\\)\\}",
+      "replacement": "{= value($1)}"
     },
     {
       "pattern": "\\{\\{svg\\((.*?)\\)\\}\\}",

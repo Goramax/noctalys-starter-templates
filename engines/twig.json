@@ -7,6 +7,10 @@
       "replacement": "{{ ${1} }}"
     },
     {
+      "pattern": "\\{\\{\\s*(.*?)\\s*;\\s*\\}\\}",
+      "replacement": "{{ ${1} }}"
+    },
+    {
       "pattern": "{{tn:(\\$\\w+) \\?\\? '(.*?)'}}",
       "replacement": "{{ ${1}|default('${2}') }}"
     },
@@ -19,8 +23,48 @@
       "replacement": "{{ ${1} ? ${2} : '' }}"
     },
     {
+      "pattern": "\\{\\{date\\(([^}]*)\\)\\}\\}",
+      "replacement": "{{ 'now'|date(${1}) }}"
+    },
+    {
+      "pattern": "\\{\\{fn:([\\w\\\\]+)\\(\\[(.*)\\]\\)\\}\\}",
+      "replacement": "{{ ${1}({${2}}) }}"
+    },
+    {
+      "pattern": "\\{\\{fn:\\[(.*?)\\]\\}\\}",
+      "replacement": "{{ {${1}} }}"
+    },
+    {
+      "pattern": "!empty\\(\\$(\\w+)\\)",
+      "replacement": "${1} is not empty"
+    },
+    {
+      "pattern": "empty\\(\\$(\\w+)\\)",
+      "replacement": "${1} is empty"
+    },
+    {
       "pattern": "{{fn:([^}]*)}}",
       "replacement": "{{ ${1} }}"
+    },
+    {
+      "pattern": "isset\\(\\$(\\w+)\\)",
+      "replacement": "${1} is defined"
+    },
+    {
+      "pattern": "'([^']*)'\\s*\\.\\s*\\$([A-Za-z_]\\w*)",
+      "replacement": "'${1}' ~ ${2}"
+    },
+    {
+      "pattern": "\\$([A-Za-z_]\\w*)\\['([^']+)'\\]",
+      "replacement": "${1}.${2}"
+    },
+    {
+      "pattern": "'([^']*)'\\s*\\.\\s*\\$([A-Za-z_]\\w*)\\['([^']+)'\\]",
+      "replacement": "'${1}' ~ ${2}.${3}"
+    },
+    {
+      "pattern": "\\$([A-Za-z_]\\w*)",
+      "replacement": "${1}"
     },
     {
       "pattern": "\\{\\{if:([\\s\\S]*?)\\}\\}",
