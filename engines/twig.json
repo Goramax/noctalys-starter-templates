@@ -15,6 +15,10 @@
       "replacement": "{{ render_component('${1}', {${2}}) }}"
     },
     {
+      "pattern": "\\{\\{fn:render_component\\('([^']+)'\\)\\}\\}",
+      "replacement": "{{ render_component('${1}', {}) }}"
+    },
+    {
       "pattern": "{{tn:(\\$\\w+) \\?\\? '(.*?)'}}",
       "replacement": "{{ ${1}|default('${2}') }}"
     },
@@ -28,6 +32,10 @@
     },
     {
       "pattern": "\\{\\{date\\(([^}]*)\\)\\}\\}",
+      "replacement": "{{ 'now'|date(${1}) }}"
+    },
+    {
+      "pattern": "\\{\\{fn:date\\(([^}]*)\\)\\}\\}",
       "replacement": "{{ 'now'|date(${1}) }}"
     },
     {
