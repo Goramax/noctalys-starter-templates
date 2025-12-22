@@ -15,7 +15,15 @@
       "replacement": "{/if}"
     },
     {
+      "pattern": "\\{render_component\\((.*?)\\);\\}",
+      "replacement": "{render_component($1)}"
+    },
+    {
       "pattern": "\\{\\{render_component\\(([\\s\\S]*?)\\)\\}\\};?",
+      "replacement": "{render_component($1)}"
+    },
+    {
+      "pattern": "\\{\\{fn:render_component\\(([\\s\\S]*?)\\);?\\}\\}",
       "replacement": "{render_component($1)}"
     },
     {

@@ -11,6 +11,10 @@
       "replacement": "{{ ${1} }}"
     },
     {
+      "pattern": "\\{\\{fn:render_component\\('([^']+)', \\[(.*)\\]\\)\\}\\}",
+      "replacement": "{{ render_component('${1}', {${2}}) }}"
+    },
+    {
       "pattern": "{{tn:(\\$\\w+) \\?\\? '(.*?)'}}",
       "replacement": "{{ ${1}|default('${2}') }}"
     },
@@ -33,6 +37,14 @@
     {
       "pattern": "\\{\\{fn:\\[(.*?)\\]\\}\\}",
       "replacement": "{{ {${1}} }}"
+    },
+    {
+      "pattern": "'([^']+)'\\s*=>\\s*",
+      "replacement": "'${1}': "
+    },
+    {
+      "pattern": "\"([^\"]+)\"\\s*=>\\s*",
+      "replacement": "'${1}': "
     },
     {
       "pattern": "!empty\\(\\$(\\w+)\\)",
